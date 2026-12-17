@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShop LK</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: white;
+  padding: 20px;
+}
+.card {
+  max-width: 450px;
+  margin: auto;
+  background: #1e293b;
+  padding: 24px;
+  border-radius: 16px;
+}
+input, button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: none;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 16px;
+}
+button {
+  background: #22c55e;
+  font-weight: bold;
+}
+#result {
+  color: #86efac;
+  line-height: 1.8;
+  white-space: pre-line;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>SmartShop LK</h1>
+<p>Free Shop Management Software</p>
+<h2>Profit Calculator</h2>
+
+<label>Buying Price (LKR)</label>
+<input id="cost" type="number" min="0">
+
+<label>Selling Price (LKR)</label>
+<input id="price" type="number" min="0">
+
+<label>Quantity</label>
+<input id="qty" type="number" min="1" value="1">
+
+<button onclick="calculate()">Calculate Profit</button>
+
+<div id="result" aria-live="polite"></div>
+</div>
+
+<script>
+function calculate() {
+  const c = document.getElementById("cost");
+  const p = document.getElementById("price");
+  const q = document.getElementById("qty");
+  const r = document.getElementById("result");
+
+  if (!c.value || !p.value || !q.value ||
+      +c.value < 0 || +p.value < 0 ||
+      +q.value < 1 || !Number.isInteger(+q.value)) {
+    r.textContent = "Enter valid prices and quantity.";
+    return;
+  }
+
+  const cost = +c.value * +q.value;
+  const sales = +p.value * +q.value;
+
+  r.textContent =
+    "Total Cost: Rs. " + cost.toFixed(2) +
+    "\nTotal Sales: Rs. " + sales.toFixed(2) +
+    "\nGross Profit: Rs. " + (sales-cost).toFixed(2);
+}
+</script>
+</body>
+</html>
